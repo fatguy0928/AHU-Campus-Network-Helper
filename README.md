@@ -2,15 +2,15 @@
 
 适配安徽大学新版校园网认证，提供 Windows 10 / 11 和 Android 8 及以上版本。
 
-- [下载 Windows v1.3.1](https://github.com/fatguy0928/AHU-Campus-Network-Helper/releases/tag/windows-v1.3.1)
-- [下载 Android v1.0.4](https://github.com/fatguy0928/AHU-Campus-Network-Helper/releases/tag/v1.0.4)（Android 8 及以上）
+- [下载 Windows v1.3.3](https://github.com/fatguy0928/AHU-Campus-Network-Helper/releases/tag/windows-v1.3.3)
+- [下载 Android v1.0.6](https://github.com/fatguy0928/AHU-Campus-Network-Helper/releases/tag/v1.0.6)（Android 8 及以上）
 
 程序图标使用[安徽大学官网发布的校徽](https://www.ahu.edu.cn/_upload/article/images/45/88/cc4b58214d3eb0f7214755ac5d18/e9c35651-9625-423c-957b-0f1cd5bf1cfc.jpg)，生成 16、24、32、48、64、128、256 像素的 Windows 图标资源。
 
 ## Windows 使用
 
 1. 先连上ahu.portal，或插上校园网网线。
-2. 双击 `AHU-Campus-Helper-Windows-v1.3.1.exe`，输入与学校网页相同的账号和密码。
+2. 双击 `AHU-Campus-Helper-Windows-v1.3.3.exe`，输入与学校网页相同的账号和密码。
 3. “记住账号和密码”默认勾选。点击「连接」时，程序使用 Windows DPAPI 为当前 Windows 用户加密保存凭据。
 4. 下次启动会自动填入。取消勾选会立即删除保存文件；“清除已保存信息”会同时清空输入框。
 5. 初始状态点击「连接」。失败、超时或取消后，界面会切换到「重试」；重试会重新读取当前校园网 IP。修改账号或密码后会切回「连接」。
@@ -29,7 +29,7 @@
 
 ## Android 使用
 
-1. 下载并安装 `AHU-Campus-Helper-Android-v1.0.4.apk`。可以直接覆盖安装 v1.0.3。
+1. 下载并安装 `AHU-Campus-Helper-Android-v1.0.6.apk`。可以直接覆盖安装 v1.0.3。
 2. 连接校园 Wi-Fi，打开应用，输入学校认证账号和密码后点击「连接」。可以保持移动数据开启，即使系统默认选用蜂窝网络，应用的认证请求和联网检测也会走已连接的 Wi-Fi。
 3. 失败、超时或取消后，确认手机仍连接校园 Wi-Fi，再点击「重试」。若学校要求额外验证，请使用系统的 Wi-Fi 登录提示进入官方认证页。
 
@@ -43,7 +43,7 @@
 
 ## 适配与验证
 
-新版从学校认证页获取当前设备的校园网 IP，读取当前门户配置，再提交认证。已用学校返回的页面和配置验证请求格式。
+新版从学校认证页获取当前设备的校园网 IP，读取当前门户配置和网页的参数编码设置，再提交认证。已用学校返回的页面和配置验证请求格式。
 
 ## 数据处理
 
