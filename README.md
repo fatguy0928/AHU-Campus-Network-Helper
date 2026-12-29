@@ -1,73 +1,76 @@
 # 安徽大学校园网助手
 
-适配安徽大学新版校园网认证，提供 Windows 10 / 11 和 Android 8 及以上版本。
+适用于安徽大学校园网的非官方认证工具，支持 Windows 电脑和 Android 手机、平板。请先连接校园 Wi-Fi（如 `ahu.portal`），Windows 也可以使用校园网网线。
 
-- [下载 Windows v1.3.3](https://github.com/fatguy0928/AHU-Campus-Network-Helper/releases/tag/windows-v1.3.3)
-- [下载 Android v1.0.6](https://github.com/fatguy0928/AHU-Campus-Network-Helper/releases/tag/v1.0.6)（Android 8 及以上）
+## 下载
 
-程序图标使用[安徽大学官网发布的校徽](https://www.ahu.edu.cn/_upload/article/images/45/88/cc4b58214d3eb0f7214755ac5d18/e9c35651-9625-423c-957b-0f1cd5bf1cfc.jpg)，生成 16、24、32、48、64、128、256 像素的 Windows 图标资源。
+| 平台 | 安装文件 | 更新说明 | 对应版本源码 |
+| --- | --- | --- | --- |
+| Windows 10 / 11 | [下载 Windows v1.4.1 EXE](https://github.com/fatguy0928/AHU-Campus-Network-Helper/releases/download/windows-v1.4.1/AHU-Campus-Helper-Windows-v1.4.1.exe) | [Windows 发布页](https://github.com/fatguy0928/AHU-Campus-Network-Helper/releases/tag/windows-v1.4.1) | [Windows 工程 ZIP](https://github.com/fatguy0928/AHU-Campus-Network-Helper/releases/download/windows-v1.4.1/AHU-Campus-Helper-Windows-v1.4.1-source.zip) |
+| Android 8.0 及以上 | [下载 Android v1.2.1 APK](https://github.com/fatguy0928/AHU-Campus-Network-Helper/releases/download/android-v1.2.1/AHU-Campus-Helper-Android-v1.2.1.apk) | [Android 发布页](https://github.com/fatguy0928/AHU-Campus-Network-Helper/releases/tag/android-v1.2.1) | [Android 工程 ZIP](https://github.com/fatguy0928/AHU-Campus-Network-Helper/releases/download/android-v1.2.1/AHU-Campus-Helper-Android-v1.2.1-source.zip) |
 
-## Windows 使用
+直接使用请下载 EXE 或 APK。需要编译时，请下载表格里的对应工程。GitHub 自动生成的 Source code 压缩包是标签所指的仓库快照。
 
-1. 先连上ahu.portal，或插上校园网网线。
-2. 双击 `AHU-Campus-Helper-Windows-v1.3.3.exe`，输入与学校网页相同的账号和密码。
-3. “记住账号和密码”默认勾选。点击「连接」时，程序使用 Windows DPAPI 为当前 Windows 用户加密保存凭据。
-4. 下次启动会自动填入。取消勾选会立即删除保存文件；“清除已保存信息”会同时清空输入框。
-5. 初始状态点击「连接」。失败、超时或取消后，界面会切换到「重试」；重试会重新读取当前校园网 IP。修改账号或密码后会切回「连接」。
-6. 请求处理中可以「取消」。如果认证请求已经发出，取消只停止等待，不会注销已建立的校园网连接。
-7. 「开机自启动」默认关闭。勾选后，当前 Windows 用户登录时会打开软件；取消勾选即可关闭。
-8. 「启动软件后自动连接」默认关闭。先勾选「记住账号和密码」并连接一次，再开启此项。之后每次打开软件会使用保存的凭据执行一次连接；失败、超时或取消后可手动重试。
-9. 两个选项独立保存。要开机后自动连接，请同时开启它们。没有可用的保存凭据时会提示先保存，等待手动操作。
+## 第一次连接
 
-无需安装 Python，无需管理员权限，依赖 Windows 10/11 自带的 .NET Framework（4.5 或更高）。建议把 EXE 放到固定文件夹后再开启自启动；以后移动或重命名 EXE 时，取消并重新勾选「开机自启动」，以更新路径。
+1. 接入校园网，输入和学校认证网页相同的账号、密码。若账号带有运营商后缀，请一并输入。
+2. 点击「连接」。外网检测通过后，顶部会显示「已连接」。
+3. 失败、超时或取消后，原按钮会变为「重新连接」。再次点击会重新读取认证页面和当前校园网 IP。修改账号或密码后，按钮恢复为「连接」。
 
-## Windows 升级
+请求进行时可点击「取消」停止等待。若认证已经发出，取消不会注销已建立的连接。展开「连接记录」可以查看详细过程。
 
-关闭旧版后打开新版 EXE 即可。原来保存的账号密码可以继续使用。若更换 EXE 路径且之前已开启开机自启动，请取消并重新勾选「开机自启动」。
+## Windows v1.4.1
 
-开机时校园 Wi-Fi 或网线尚未就绪，自动连接可能失败；连接校园网后点击「重试」即可。
+本版修复了窗口刷新后按钮、开关和密码框出现残影或文字重叠的问题。
 
-## Android 使用
+- **运行与升级**　关闭旧版，把新版 EXE 放到固定目录后双击运行。无需安装 Python 或使用管理员权限。已保存的账号密码可以继续使用。
+- **快捷键**　在输入框按 Enter 连接，按 Esc 取消等待。
+- **开机自启动**　当前 Windows 用户登录后自动打开软件。如果 EXE 的位置或文件名变了，请在新版里关闭再开启这个选项，更新启动路径。
+- **启动后自动连接**　勾选「记住账号和密码」并连接一次，再开启此项。每次启动只尝试一次。如果开机时网络还没就绪，接入校园网后可点击「重新连接」。
 
-1. 下载并安装 `AHU-Campus-Helper-Android-v1.0.6.apk`。可以直接覆盖安装 v1.0.3。
-2. 连接校园 Wi-Fi，打开应用，输入学校认证账号和密码后点击「连接」。可以保持移动数据开启，即使系统默认选用蜂窝网络，应用的认证请求和联网检测也会走已连接的 Wi-Fi。
-3. 失败、超时或取消后，确认手机仍连接校园 Wi-Fi，再点击「重试」。若学校要求额外验证，请使用系统的 Wi-Fi 登录提示进入官方认证页。
+两个启动选项默认关闭，分别保存。希望开机后自动认证时，请同时开启两项。
 
-## 状态含义
+## Android v1.2.1
 
-- **已连接**：网关接受认证，且联网检测返回了预期内容。
-- **认证已接受 · 待确认外网**：网关接受认证或报告已在线，但外网检测未通过。可以打开普通网页确认。
-- **连接未成功 / 连接超时**：检查 Wi-Fi/网线、账号密码，再点击重试；也可使用「打开学校网页登录」。
+使用同一签名的旧版可以直接覆盖安装，无需卸载。移动数据可保持开启。应用通过已连接的校园 Wi-Fi 发起认证并检测外网，外部浏览器的网络由系统选择。
 
-单个网络请求的超时上限为 8 秒。一次连接可能包含认证页读取、配置读取、登录和外网检测，因此总耗时可能超过 8 秒。软件不会在失败后循环提交密码。
+### 桌面一键连接
 
-## 适配与验证
+1. 勾选「记住账号和密码」，手动连接一次。已有保存信息时可跳过这一步。
+2. 点击「添加桌面快捷图标」，在系统弹窗中确认。连上校园 Wi-Fi 后，点击桌面的「连接校园网」即可认证，无需打开登录表单。
+3. 如果 5 秒后仍未收到桌面确认，先检查桌面是否已有图标。小米或红米手机可点击「应用设置」，在「其他权限」或「权限管理」中查找并允许「创建桌面快捷方式」，返回后重试。菜单名称因系统版本而异。
 
-新版从学校认证页获取当前设备的校园网 IP，读取当前门户配置和网页的参数编码设置，再提交认证。已用学校返回的页面和配置验证请求格式。
+支持快捷操作的桌面也可以长按应用图标，选择「连接校园网」。想查看最近一次桌面操作的结果和时间，可点「添加小组件」，或长按桌面空白处，在小组件列表里选择「安大校园网 · 一键连接」。组件显示上次结果，网络状态可能已发生变化。
 
-## 数据处理
+### 启动后自动连接
 
-账号密码不会写入日志。勾选“记住账号和密码”后，密文保存在 `%LOCALAPPDATA%\AHU Campus Helper\credentials.dat`，由 Windows DPAPI 绑定当前 Windows 用户；取消勾选或点击清除即可删除。登录遵循学校现有 HTTP 接口；登录请求不自动跟随重定向。
-外网连通检测访问微软 www.msftconnecttest.com/connecttest.txt，不携带账号密码。
-自动连接选项保存在 `%LOCALAPPDATA%\AHU Campus Helper\settings.json`，只包含开关，不包含账号密码。
-勾选「开机自启动」时，在 `HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Run` 写入本软件自己的 `AHU Campus Helper` 值，仅包含带引号的 EXE 完整路径。取消勾选只移除这一项；打开软件读取设置时不会添加或修改启动项。
-程序自身请求直接访问网络，不修改 Windows 代理、网卡或计划任务。
+默认关闭。保存账号后打开此开关，下次从应用图标全新启动时会尝试一次。切回已运行的应用、旋转屏幕或切换 Wi-Fi 都不会自动重复提交。桌面快捷操作和启动开关可以单独使用。应用仅在桌面认证期间使用短时前台服务，任务结束后退出。
 
-## 仓库中的 Windows 源码构建与测试
+## 连接问题
 
-Windows PowerShell 中执行：
+| 现象 | 处理方法 |
+| --- | --- |
+| 外网待确认 | 网关已接受认证，但联网检测未通过。请打开普通网页确认。 |
+| 连接未成功或超时 | 检查校园 Wi-Fi、网线和账号信息，展开「连接记录」查看原因，再尝试重新连接。 |
+| 网页需要验证码或认证页面发生变化 | 点击「学校网页登录」，或使用系统的 Wi-Fi 登录提示完成认证。 |
 
-    .\build.ps1
-    .\test.ps1
+单次连接可能需要读取页面、获取配置、提交认证并检测外网，整个过程可能超过 8 秒。失败后不会循环提交密码。
 
-编译产物在 dist；测试产物在 test-results。测试账号和密码为虚构数据。测试网络服务器仅监听本机回环地址。
-源码使用系统 .NET Framework 的 csc.exe，不需要下载依赖。
+## 数据与隐私
 
-## GitHub 参考
+请仅在可信的校园网络上使用。学校认证接口使用 HTTP，本机加密保存无法保护 HTTP 传输。公共设备上请关闭「记住账号和密码」。
 
-以下项目用于研究安大认证方式；Windows 版为独立编写的 C# 实现，没有附带或运行这些仓库的脚本、安装器。
+- **Windows** 默认勾选记住。使用当前用户的 Windows DPAPI 加密保存到 `%LOCALAPPDATA%\AHU Campus Helper\credentials.dat`。自动连接开关保存在同目录的 `settings.json`。开机自启动仅在当前用户的 `Software\Microsoft\Windows\CurrentVersion\Run` 下写入程序路径，不修改代理、网卡或计划任务。
+- **Android** 默认不记住。凭据使用 Android Keystore 加密，桌面入口不保存账号密码。取消勾选会删除已保存的凭据并关闭启动后自动连接。
+- 两端均可点击「清除保存信息」删除本机保存的凭据并清空输入框。外网检测不携带账号密码。反馈问题前请遮挡截图中的账号和网络信息。
 
-- [C01in-0/AHU_AutoLogin](https://github.com/C01in-0/AHU_AutoLogin)：安徽大学 Dr.COM / ePortal 登录接口说明。
-- [Biubush/AutoNet4AHU](https://github.com/Biubush/AutoNet4AHU)：安徽大学图形界面登录工具及认证参数示例。
+## 构建与测试
 
-参考日期：2026-09-14
+- **Windows**　在 Windows 工程目录中用 PowerShell 执行 `.\build.ps1` 编译，执行 `.\test.ps1` 测试。依赖系统 .NET Framework 编译器，输出目录分别为 `dist` 和 `test-results`。
+- **Android**　用 Android Studio 打开 Android 工程，安装 SDK 36 并完成 Gradle 同步。执行 `gradlew.bat assembleDebug` 构建调试包。发布签名配置见工程内的 README。
+
+## 致谢与声明
+
+本项目由个人独立开发，与安徽大学官方无隶属或背书关系。[安徽大学校徽](https://www.ahu.edu.cn/_upload/article/images/45/88/cc4b58214d3eb0f7214755ac5d18/e9c35651-9625-423c-957b-0f1cd5bf1cfc.jpg)仅用于识别适用学校，相关权利归原权利人所有。
+
+认证方式参考了 [C01in-0/AHU_AutoLogin](https://github.com/C01in-0/AHU_AutoLogin) 和 [Biubush/AutoNet4AHU](https://github.com/Biubush/AutoNet4AHU)。Windows 版采用 C# 独立实现，未附带或运行这些项目的脚本或安装器。
